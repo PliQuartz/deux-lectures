@@ -6,7 +6,7 @@
 
 **Quels libellés reste-t-il possible de récupérer ?** Lisez [X.yaml](X.yaml) et [Y.yaml](Y.yaml) comme du texte. Pour chaque fichier, recopiez la valeur écrite après `decline:` sous `en`, puis la clé devant « Non » sous `fr`. Pour retrouver `On`, `Off`, `Yes` et `No` avec cette casse, quel export garderiez-vous ? Notez votre choix.
 
-**Puis vérifiez les types après lecture.** À quelles étapes les quatre libellés restent-ils du texte ? Dans chaque étape, distinguez la clé booléenne `false` qui doit donner « Test échoué » de la clé texte `'no'` qui doit donner « Non ». Depuis une copie neuve des cinq fichiers avec les [deux sources décompressées](#sources), lancez le test hors ligne.
+**Puis vérifiez les types après lecture.** À quelles étapes les quatre libellés restent-ils du texte ? Dans chaque étape, distinguez la clé booléenne `false` qui doit donner « Test échoué » de la clé texte `'no'` qui doit donner « Non ». Depuis une copie neuve des sept fichiers avec les [deux sources décompressées](#sources), lancez le test hors ligne.
 
 ```sh
 python -I -S -B -X utf8 essai.py fr
@@ -16,7 +16,7 @@ python -I -S -B -X utf8 essai.py fr
 
 **Which export would you keep to recover the four button labels without retyping them?** Read [X.yaml](X.yaml) and [Y.yaml](Y.yaml) as plain text. Look for `On`, `Off`, `Yes` and `No` with that exact capitalization. For each file, copy the value printed after `decline:` under `en` and the key printed beside “Non” under `fr`. Write down your choice.
 
-**Then check the types.** Which steps keep all four labels as strings? Under `fr`, check that the boolean key `false` gives “Test échoué” and the string key `'no'` gives “Non”. In a fresh copy of all five files with the [two source archives unpacked](#sources), run the offline check.
+**Then check the types.** Which steps keep all four labels as strings? Under `fr`, check that the boolean key `false` gives “Test échoué” and the string key `'no'` gives “Non”. In a fresh copy of all seven files with the [two source archives unpacked](#sources), run the offline check.
 
 ```sh
 python -I -S -B -X utf8 essai.py en
@@ -48,6 +48,18 @@ If you still have Y, read it with `CoreLoader` and write with `yaml.safe_dump`. 
 **Limite · Limit** — Pour `son: off`, `safe_load` donne le booléen faux et `CoreLoader` le texte « off ». / For `son: off`, `safe_load` returns boolean false and `CoreLoader` returns the string “off”.
 
 Avec les deux lecteurs · With both readers — `son: false` → booléen / boolean · `son: 'off'` → texte / string.
+
+## Aller-retour · Round trip
+
+[Les deux casiers](../casiers.html) · [Two lockers](../casiers.html) · [RELAIS.md](RELAIS.md)
+
+Dans le même dossier préparé pour `essai.py`, essayez d’envoyer deux codes au second lecteur et de les récupérer. Changez le premier lecteur, puis comparez les types après chaque étape.
+
+In the same folder prepared for `essai.py`, try sending two codes to the other reader and getting them back. Switch the first reader and compare types after each step.
+
+```sh
+python -I -S -B -X utf8 relais.py
+```
 
 ## Sources
 
