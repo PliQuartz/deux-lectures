@@ -1,0 +1,14 @@
+en:
+  true: Test passed
+  false: Test failed
+  start_button: On
+  stop_button: Off
+  accept: Yes
+  decline: No
+fr:
+  true: Test réussi
+  false: Test échoué
+  on: Allumé
+  off: Éteint
+  yes: Oui
+  no: Non
