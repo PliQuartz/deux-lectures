@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f9f7f0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; img-src data:; connect-src 'none'">
+<title>Deux lectures · PliQuartz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="lecture.css">
+<script defer src="exemples.js"></script>
+<script defer src="atelier.js"></script>
+</head>
+<body>
+<a class="saut" href="#debut" data-en="Skip to exercise">Passer à l’exercice</a>
+<header>
+  <div class="signature">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#cd4326" d="M17 2 23 4 21.5 8.5 30.5 17.5 29.75 19.75 11.75 16.75 2.75 10.75 3.5 8.5 15.5 6.5Z M3 15.5 10.5 20.5 25.5 23 11 30Z"/></svg>
+    PliQuartz
+  </div>
+  <h1 data-en="Read it twice">Deux lectures</h1>
+  <button class="langue" lang="en" id="langue">English</button>
+</header>
+<noscript>Activez JavaScript pour les expériences. Le guide et les exemples restent dans le ZIP. <span lang="en">Enable JavaScript for the exercises. The guide and examples are in the ZIP.</span></noscript>
+<main id="debut" tabindex="-1">
+  <nav class="ruban">
+    <a href="#yaml" id="versYaml"><span>01</span> <strong>YAML</strong> <i data-en="Four labels">Quatre libellés</i></a>
+    <a href="#png" id="versPng"><span>02</span> <strong>PNG</strong> <i data-en="Two grays">Deux gris</i></a>
+  </nav>
+  <section id="mots" aria-labelledby="titreY">
+    <div class="avant">
+      <div class="note">
+        <p class="serie" data-en="Text export">Export de texte</p>
+        <h2 id="titreY" tabindex="-1"><span data-en="Which file would you keep?">Quel fichier garder ?</span></h2>
+        <p data-en="Four buttons on a control panel should read On, Off, Yes and No. You have two exports. Which one still has the exact spelling?">Un pupitre affiche quatre boutons. Il faut retrouver On, Off, Yes et No avec cette casse. Quel export contient encore les quatre mots ?</p>
+        <p class="indice"><b data-en="Look twice">À relever</b> <span data-en="Read the value beside decline in English, then the key beside “Non” in French.">Lisez la valeur après decline en anglais, puis la clé devant « Non » en français.</span></p>
+      </div>
+      <div class="fichiers">
+        <article><h3><a href="yaml/X.yaml" download>X.yaml <span aria-hidden="true">↓</span></a></h3><pre id="X"></pre></article>
+        <article><h3><a href="yaml/Y.yaml" download>Y.yaml <span aria-hidden="true">↓</span></a></h3><pre id="Y"></pre></article>
+      </div>
+      <div class="choix" role="group" aria-labelledby="titreY">
+        <button data-y="X" aria-pressed="false" data-en="Keep X">Garder X</button>
+        <button data-y="Y" aria-pressed="false" data-en="Keep Y">Garder Y</button>
+      </div>
+    </div>
+    <div class="suite" id="suiteY" hidden>
+      <h3 id="ouiY" tabindex="-1"></h3>
+      <p data-en="Now look at the types. Two different readers get different results from the same Y bytes. Compare the four paths below.">Vérifiez maintenant les types. Deux lecteurs interprètent différemment les mêmes octets de Y. Comparez les quatre parcours.</p>
+      <div class="experience">
+        <div class="gauche">
+          <h4 id="parcours" data-en="Read the export">Lire l’export</h4>
+          <div role="group" aria-labelledby="parcours" class="routes">
+            <button data-v="x">X <span>CoreLoader</span></button>
+            <button data-v="direct">Y <span>safe_load</span></button>
+            <button data-v="core">Y <span>CoreLoader</span></button>
+            <button data-v="recu">Y <span data-en="Rewrite for delivery">Réécrire pour l’envoi</span></button>
+          </div>
+        </div>
+        <div class="releve" aria-live="polite" aria-atomic="true">
+          <p id="lecture"></p>
+          <div class="touches" id="touches"></div>
+          <dl>
+            <div><dt data-en="Keys in English">Clés en anglais</dt><dd id="nen"></dd></div>
+            <div><dt data-en="Keys in French">Clés en français</dt><dd id="nfr"></dd></div>
+            <div><dt><code>fr[False]</code></dt><dd id="faux"></dd></div>
+            <div><dt><code>fr['no']</code></dt><dd id="non"></dd></div>
+          </dl>
+          <p id="bilanY"></p>
+        </div>
+      </div>
+      <details id="pourquoiY">
+        <summary data-en="Why do six keys become two?">Pourquoi six clés deviennent-elles deux ?</summary>
+        <p data-en="For this file, PyYAML’s safe_load treats false, off and no as the same key. The last value, Non, wins. The same happens with true, on and yes. In English it is the values that change type. Both No and NO become false, so X cannot tell you the original case.">Sur ce fichier, safe_load de PyYAML associe false, off et no à la même clé. La dernière valeur, « Non », l’emporte. Même effet pour true, on et yes. En anglais, les valeurs changent de type. No et NO donnent tous deux false. X ne permet plus de retrouver la casse.</p>
+        <p data-en="If Y is still available, read it with CoreLoader, then write the result with safe_dump. This restores the quotes needed by safe_load. Check the types with the receiving reader.">Si vous avez encore Y, lisez-le avec CoreLoader et écrivez avec safe_dump. Vous rétablissez les guillemets dont safe_load a besoin. Contrôlez les types chez le destinataire.</p>
+        <p><b data-en="Counterexample. ">Limite. </b><code>son: off</code> <span data-en="can mean a switch or a label. Write">peut désigner un interrupteur ou un libellé. Écrivez</span> <code>son: false</code> <span data-en="for a Boolean and">pour le booléen et</span> <code>son: 'off'</code> <span data-en="for text in these two readers.">pour le texte avec ces deux lecteurs.</span></p>
+      </details>
+      <div class="suiteActions">
+        <button id="resetY" class="discret" data-en="Try again">Recommencer</button>
+        <a id="suivantY" href="#png" data-en="Try the PNGs →">Passer aux PNG →</a>
+      </div>
+    </div>
+  </section>
+  <section id="pixels" aria-labelledby="titreP" hidden>
+    <div class="avant">
+      <div class="note">
+        <p class="serie" data-en="16-bit grayscale">Gris sur 16 bits</p>
+        <h2 id="titreP" tabindex="-1"><span data-en="Which scans qualify?">Quels relevés garder ?</span></h2>
+        <p data-en="Two simulated scans. Keep a scan if the middle pixel is at least 1,024. Read its pair of hexadecimal bytes.">Deux relevés d’un capteur fictif. Gardez un relevé si le pixel du milieu vaut au moins 1 024. Lisez ses deux octets hexadécimaux.</p>
+        <p class="indice"><b data-en="Convert a pair">Convertir une paire</b> <span data-en="256 × first byte + second byte. FF is 255.">256 × premier octet + second octet. FF vaut 255.</span></p>
+      </div>
+      <div class="repart">
+        <p data-en="Uncompressed row, read left to right">Ligne décompressée, de gauche à droite</p>
+        <table id="octets">
+          <thead><tr><th scope="col">PNG</th><th scope="col">1</th><th scope="col" data-en="2 · Middle">2 · Milieu</th><th scope="col">3</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="png/N.png" download>N ↓</a></th><td></td><td></td><td></td></tr>
+            <tr><th scope="row"><a href="png/S.png" download>S ↓</a></th><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="equation">
+          <b data-en="Middle pixel">Pixel du milieu</b>
+          <span>≥</span><strong data-en="1,024">1 024</strong>
+        </div>
+      </div>
+      <div class="choix" role="group" aria-labelledby="titreP">
+        <button data-p="N" aria-pressed="false" data-en="N only">N seul</button>
+        <button data-p="S" aria-pressed="false" data-en="S only">S seul</button>
+        <button data-p="NS" aria-pressed="false" data-en="Both">Les deux</button>
+        <button data-p="-" aria-pressed="false" data-en="Neither">Aucun</button>
+      </div>
+    </div>
+    <div id="suiteP" class="suite" hidden>
+      <h3 id="ouiP" tabindex="-1"></h3>
+      <p data-en="pngjs reports depth 16 for both files. By default it rounds both middle pixels to 4 on an 8-bit scale. Multiplying by 257 gives 1,028 for both. Move the threshold and compare the decisions.">pngjs annonce une profondeur de 16 bits pour les deux fichiers. Par défaut, les deux centres sont arrondis à 4 sur 8 bits. Multiplier par 257 donne 1 028 pour les deux. Déplacez le seuil et comparez les décisions.</p>
+      <div class="echelle">
+        <div class="seuil">
+          <label for="seuil" data-en="Keep if at least">Garder à partir de</label>
+          <output id="lectureSeuil" for="seuil">1 024</output>
+          <button class="discret" id="normal" data-en="Back to 1,024">Revenir à 1 024</button>
+        </div>
+        <input type="range" min="1020" max="1030" step="1" value="1024" autocomplete="off" id="seuil" aria-describedby="total">
+        <div class="bande" aria-hidden="true"><span data-en="1,020">1 020</span><span data-en="1,030">1 030</span></div>
+        <table id="decision">
+          <thead><tr><th scope="col" data-en="Reading">Lecture</th><th scope="col">N</th><th scope="col">S</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-en="16 bits">16 bits</th><td></td><td></td></tr>
+            <tr><th scope="row" data-en="8 bits × 257">8 bits × 257</th><td></td><td></td></tr>
+          </tbody>
+        </table>
+        <p id="total" aria-live="polite"></p>
+      </div>
+      <details id="pourquoiP">
+        <summary data-en="Where is the middle pixel?">Où se trouve le pixel du milieu ?</summary>
+        <p><code>PNG.sync.read(buffer, { skipRescale: true })</code></p>
+        <p data-en="On these opaque files, pngjs 7.0.0 returns four 16-bit channels per pixel. The second pixel starts at data[4], eight bytes from the start of the view. At data[8] you would read the third pixel, 1,285 in both scans.">Sur ces fichiers opaques, pngjs 7.0.0 donne quatre canaux de 16 bits par pixel. Le deuxième commence à data[4], huit octets après le début de la vue. L’indice data[8] lirait le troisième, 1 285 sur les deux relevés.</p>
+        <p><a href="png/T.png" download>T.png ↓</a> · <span data-en="Same samples as S. The file marks the middle value as transparent. Both readers return RGBA (0, 0, 0, 0) there. Exclude that sample, even with skipRescale.">Mêmes mesures que S. Le fichier indique que la valeur centrale est transparente. Les deux lectures donnent alors RGBA (0, 0, 0, 0). Écartez cette mesure même avec skipRescale.</span></p>
+      </details>
+      <div class="suiteActions">
+        <button id="resetP" class="discret" data-en="Try again">Recommencer</button>
+        <a id="suivantP" href="#yaml" data-en="Try the YAML files →">Passer au YAML →</a>
+      </div>
+    </div>
+  </section>
+  <details id="rejouer" class="methodes">
+    <summary data-en="Reproduce the results">Reproduire les résultats</summary>
+    <p data-en="This page displays readings recorded by the supplied scripts and recalculates the decisions as you move the threshold. It does not run Python or pngjs. All examples are synthetic. Extract the ZIP to repeat both tests.">Cette page montre les relevés des scripts fournis et recalcule les décisions au déplacement du seuil. Elle n’exécute ni Python ni pngjs. Les exemples sont fictifs. Extrayez le ZIP pour refaire les deux essais.</p>
+    <div class="rejeu">
+      <div>
+        <h3>YAML</h3>
+        <p data-en="Unpack the two source archives in the yaml folder. Keep their folders intact, then run this command there with Python 3.12 or 3.13.">Décompressez les deux archives sources dans le dossier yaml. Gardez les dossiers entiers puis lancez cette commande à cet endroit avec Python 3.12 ou 3.13.</p>
+        <p><a href="https://pypi.org/project/PyYAML/6.0.5/#files" target="_blank" rel="noopener noreferrer">PyYAML 6.0.5</a> · <a href="https://pypi.org/project/yamlcore/0.1.1/#files" target="_blank" rel="noopener noreferrer">yamlcore 0.1.1</a></p>
+        <code id="commande">python -I -S -B -X utf8 essai.py fr</code>
+        <p><a href="yaml/README.md" download data-en="Local instructions (.md) ↓">Notice locale (.md) ↓</a></p>
+      </div>
+      <div>
+        <h3>PNG</h3>
+        <p data-en="Use Node.js 24 with pngjs 7.0.0 available. Run this command from the png folder.">Utilisez Node.js 24 avec pngjs 7.0.0 disponible. Lancez cette commande dans le dossier png.</p>
+        <code>node essai.cjs</code>
+        <p><a href="png/README.md" download data-en="Local instructions (.md) ↓">Notice locale (.md) ↓</a></p>
+      </div>
+    </div>
+  </details>
+</main>
+<footer>
+  <span>PliQuartz · <span data-en="Offline examples">Exemples hors ligne</span></span>
+  <a href="https://github.com/PliQuartz/deux-lectures" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="https://github.com/PliQuartz/deux-lectures/releases/download/v1.0.0/deux-lectures-1.0.0.zip" target="_blank" rel="noopener noreferrer">ZIP 1.0.0</a>
+</footer>
+</body>
+</html>
