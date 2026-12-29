@@ -106,6 +106,7 @@
     $(png?"versPng":"versYaml").setAttribute("aria-current","page");
     $(png?"versYaml":"versPng").removeAttribute("aria-current");
     for(const [label,fr,en] of libelles)label.textContent=t(fr,en);
+    for(const a of all(".casiers"))a.href="casiers.html"+t("","#en");
     ecrire("langue",t("English","Français"));
     $("langue").lang=t("en","fr");
     ecrire("commande","python -I -S -B -X utf8 essai.py "+t("fr","en"));

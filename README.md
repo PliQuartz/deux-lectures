@@ -1,6 +1,6 @@
 # Deux lectures · Read it twice
 
-[Essayer en français](https://pliquartz.github.io/deux-lectures/) · [Try in English](https://pliquartz.github.io/deux-lectures/#en) · [ZIP 1.0.0](https://github.com/PliQuartz/deux-lectures/releases/download/v1.0.0/deux-lectures-1.0.0.zip) · [MIT](LICENSE)
+[Essayer en français](https://pliquartz.github.io/deux-lectures/) · [Try in English](https://pliquartz.github.io/deux-lectures/#en) · [ZIP 1.1.0](https://github.com/PliQuartz/deux-lectures/releases/download/v1.1.0/deux-lectures-1.1.0.zip) · [MIT](LICENSE)
 
 **Le fichier s’ouvre. Avez-vous gardé les bonnes données ?**  
 **The file opens. Did the data survive?**
@@ -8,19 +8,26 @@
 | | Français | English |
 | --- | --- | --- |
 | YAML | [Quel export garde les quatre libellés du pupitre ?](https://pliquartz.github.io/deux-lectures/) | [Which export keeps the four button labels?](https://pliquartz.github.io/deux-lectures/#en) |
+| YAML ↔ | [Deux codes à quatre chiffres. Les récupérerez-vous ?](https://pliquartz.github.io/deux-lectures/casiers.html) | [Can you get both four-digit codes back?](https://pliquartz.github.io/deux-lectures/casiers.html#en) |
 | PNG | [Quel scan atteint 1 024 au milieu ?](https://pliquartz.github.io/deux-lectures/#png) | [Which scan reaches 1,024 in the middle?](https://pliquartz.github.io/deux-lectures/#en-png) |
 
 ## Essayer
 
 Choisissez une réponse avant d’ouvrir le corrigé. En YAML, changez de lecteur **sans changer de fichier**. Pour les PNG, montez le seuil jusqu’à 1 029. À partir de quand les deux lectures donnent-elles de nouveau la même décision ?
 
-La page affiche les relevés des scripts et recalcule la sélection des PNG. Elle n’exécute ni Python ni pngjs. Pour un atelier hors ligne, décompressez le ZIP et ouvrez [index.html](index.html) dans un navigateur récent avec JavaScript. Les deux exercices utilisent des exemples fictifs fournis. Aucun envoi de données, compte ou stockage des choix. Actualisez pour recommencer.
+Les pages montrent les relevés des scripts sans exécuter Python ni pngjs. La première recalcule la sélection des PNG. Pour un atelier hors ligne, décompressez le ZIP et ouvrez [index.html](index.html) dans un navigateur récent avec JavaScript. Tous les exercices utilisent des exemples fictifs fournis. Aucun envoi de données, compte ou stockage des choix. Actualisez pour recommencer.
 
 ## Try it
 
 Make a prediction before opening the answer. For YAML, switch readers **without changing the file**. For PNG, move the threshold up to 1,029. When do the two readings start agreeing on which scans to keep again?
 
-The page shows results recorded by the scripts and recalculates the PNG decisions. It runs neither Python nor pngjs. To work offline, extract the ZIP and open [index.html](index.html) in a recent browser with JavaScript enabled. Both exercises use the supplied synthetic examples. No uploads, account or saved answers. Reload to start over.
+The pages show results recorded by the scripts without running Python or pngjs. The first page recalculates the PNG decisions. To work offline, extract the ZIP and open [index.html](index.html) in a recent browser with JavaScript enabled. All exercises use the supplied synthetic examples. No uploads, account or saved answers. Reload to start over.
+
+## Les deux casiers · Two lockers
+
+Ouvrez [casiers.html](casiers.html) puis passez à **Réception**. Changez le premier lecteur. Au **Retour**, les guillemets sont rétablis. Que manque-t-il encore ? Cochez l’option pour protéger les textes dès le premier envoi.
+
+Open [casiers.html](casiers.html), switch to English and choose **Arrival**. Switch the first reader. At **Return** the quotes are back. What is still missing? Tick the box to quote strings from the first send.
 
 ## Reproduire · Reproduce
 
@@ -31,9 +38,9 @@ Node.js 24 · À la racine du ZIP extrait, sans dépendance / From the extracted
 node verifier.cjs
 ```
 
-Le contrôle compare les deux textes YAML à la page et décompresse directement les trois lignes PNG. Il vérifie les décisions pour les 65 536 seuils possibles. Pour refaire les lectures avec les bibliothèques, utilisez les deux tests ci-dessous dans des copies neuves.
+Le contrôle compare les deux textes YAML à la page, vérifie les quatre trajets enregistrés et décompresse directement les trois lignes PNG. Il vérifie les décisions pour les 65 536 seuils possibles. Pour refaire les lectures avec les bibliothèques, utilisez les deux tests ci-dessous dans des copies neuves.
 
-This checks the two YAML texts against the page and decompresses all three PNG rows directly. It tests every decision across all 65,536 thresholds. To repeat the library calls, use the following checks in fresh copies.
+This checks the two YAML texts against the page, verifies all four recorded trips and decompresses all three PNG rows directly. It tests every decision across all 65,536 thresholds. To repeat the library calls, use the following checks in fresh copies.
 
 **2. [YAML](yaml/README.md) · Python 3.12 / 3.13**  
 Dans `yaml`, décompressez les [deux archives sources](yaml/README.md#sources) à côté de `essai.py`. Aucune installation. Lancez la commande depuis ce dossier.  
@@ -42,7 +49,10 @@ In `yaml`, unpack the [two source archives](yaml/README.md#sources) beside `essa
 ```sh
 python -I -S -B -X utf8 essai.py fr
 python -I -S -B -X utf8 essai.py en
+python -I -S -B -X utf8 relais.py
 ```
+
+[Les deux casiers · Two lockers](yaml/RELAIS.md) détaille les quatre trajets, les types attendus et deux limites de la méthode. / See this guide for all four trips, the expected types and two limits of this method.
 
 **3. [PNG](png/README.md) · Node.js 24**  
 Depuis `png`, utilisez la première commande si pngjs 7.0.0 manque. Elle nécessite une connexion à npm. La seconde compare les gris bruts aux deux décodages.  
@@ -57,6 +67,7 @@ node essai.cjs
 <summary>Résultats attendus · Expected results</summary>
 
 - **YAML** · Y → `CoreLoader` → `safe_dump` → `safe_load` conserve les douze associations et leurs types. Avec X seul, la casse de « No » est perdue. / Y through that chain keeps all twelve pairs and their types. X alone cannot recover the capitalization of “No”.
+- **YAML ↔** · Sans protection dès l’envoi, `0019` devient l’entier `19` dans un sens. Dans l’autre, la clé texte `On` disparaît. / Without quotes from the first send, `0019` becomes the integer `19` one way. The other way, the string key `On` disappears.
 - **PNG** · À 1 024, seul S convient. Entre 1 025 et 1 028 inclus, les deux scans opaques sont acceptés à tort après arrondi. Le centre transparent de T est exclu à tous les seuils. / At 1,024 only S qualifies. From 1,025 through 1,028, rounding wrongly admits both opaque scans. The transparent middle pixel in T is excluded at every threshold.
 
 </details>

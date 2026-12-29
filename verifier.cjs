@@ -80,4 +80,26 @@ function checkThresholds(){
   assert.throws(()=>mesurer("Z",1024),RangeError);
   console.log("Three PNG rows checked at all 65,536 thresholds. T excluded. Decisions differ at five thresholds, 1,024 through 1,028.");
 }
-checkText();checkThresholds();
+function checkLockers(){
+  const trips=require("./trajets.js");
+  const original='"On": "0019"\ntrue: "0017"\ncopies: 1\n';
+  const initial=[["str","On","str","0019"],["bool",true,"str","0017"],["str","copies","int",1]];
+  const second='!!bool "true": "0017"\n"copies": !!int "1"\n';
+  const both='"On": "0019"\n'+second;
+  assert.deepEqual(trips.map(t=>[t.sender,t.keep]),[["py",false],["py",true],["core",false],["core",true]]);
+  for(const trip of trips){
+    const {sender,keep,source,typed,sent,received,reply,back}=trip;
+    assert.equal(source,original);
+    assert.deepEqual(typed,initial);
+    const py=sender==="py";
+    const unquoted=py?"'On': 0019\ntrue: '0017'\ncopies: 1\n":"On: '0019'\ntrue: '0017'\ncopies: 1\n";
+    assert.equal(sent,keep?both:unquoted);
+    const left=initial.slice(1);
+    if(py)left.unshift(["str","On","int",19]);
+    assert.deepEqual(received,keep?initial:left);
+    assert.equal(reply,keep?both:(py?'"On": !!int "19"\n':"")+second);
+    assert.deepEqual(back,received);
+  }
+  console.log("Four recorded trips checked. Two distinct losses on arrival. Both codes kept when quoted from the first send.");
+}
+checkText();checkLockers();checkThresholds();

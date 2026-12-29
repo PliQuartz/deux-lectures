@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f9f7f0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; img-src data:; connect-src 'none'">
+<title>Les deux casiers · YAML · PliQuartz</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="casiers.css">
+<script defer src="trajets.js"></script>
+<script defer src="casiers.js"></script>
+</head>
+<body>
+<header>
+  <a class="accueil" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#cd4326" d="M17 2 23 4 21.5 8.5 30.5 17.5 29.75 19.75 11.75 16.75 2.75 10.75 3.5 8.5 15.5 6.5Z M3 15.5 10.5 20.5 25.5 23 11 30Z"/></svg><span data-en="Read it twice">Deux lectures</span></a>
+  <button id="langue" lang="en">English</button>
+</header>
+<noscript>Activez JavaScript ou ouvrez yaml/RELAIS.md. <span lang="en">Enable JavaScript or open yaml/RELAIS.md.</span></noscript>
+<main hidden>
+  <h1 id="titre" data-en="Two lockers">Les deux casiers</h1>
+  <p class="question" data-en="Two four-digit codes travel between YAML readers. Can you get them both back?">Deux codes à quatre chiffres passent d’un lecteur YAML à l’autre. Pouvez-vous les récupérer tous les deux ?</p>
+  <div class="trajet">
+    <div class="ligne">
+      <span id="premier" data-en="First reader">Premier lecteur</span>
+      <div class="commande" role="group" aria-labelledby="premier">
+        <button data-s="py" aria-pressed="true">PyYAML</button>
+        <button data-s="core" aria-pressed="false">yamlcore</button>
+      </div>
+    </div>
+    <div class="ligne">
+      <span id="etape" data-en="Step">Étape</span>
+      <div class="commande" role="group" aria-labelledby="etape">
+        <button data-p="0" data-en="Start" aria-pressed="true">Départ</button>
+        <button data-p="1" data-en="Arrival" aria-pressed="false">Réception</button>
+        <button data-p="2" data-en="Return" aria-pressed="false">Retour</button>
+      </div>
+    </div>
+  </div>
+  <label class="option"><input type="checkbox" id="garder" autocomplete="off"><span data-en="Quote strings from the first send">Protéger les textes dès l’envoi avec des guillemets</span></label>
+  <div class="comptoir">
+    <div class="armoire" aria-hidden="true">
+      <div class="metal">
+          <div class="porte" id="on">
+            <i class="ouies"></i>
+            <div class="plaque"><code>&quot;On&quot;</code><small data-en="string key">clé texte</small></div>
+            <div class="barillet">
+              <div class="roues"></div>
+              <b class="ferme" data-en="Missing key" hidden>Clé absente</b>
+            </div>
+            <span class="nature"></span>
+            <i class="gond"></i><i class="gond bas"></i>
+          </div>
+          <div class="porte" id="vrai">
+            <i class="ouies"></i>
+            <div class="plaque"><code>true</code><small data-en="boolean key">clé booléenne</small></div>
+            <div class="barillet">
+              <div class="roues"></div>
+              <b class="ferme" data-en="Missing key" hidden>Clé absente</b>
+            </div>
+            <span class="nature"></span>
+            <i class="gond"></i><i class="gond bas"></i>
+          </div>
+      </div>
+    </div>
+    <div class="fiche">
+      <h2 id="lecteur"></h2>
+      <pre><code id="fichier"></code></pre>
+      <div role="status" aria-atomic="true">
+        <p id="releve" class="invisible"></p>
+        <p id="conclusion"></p>
+        <p id="geste"></p>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary data-en="Reproduce this trip in Python">Reproduire ce trajet en Python</summary>
+    <p data-en="This page displays four recorded trips with synthetic data. The starting file has three keys. The third, copies, stays an integer with value 1 throughout.">Cette page affiche quatre trajets enregistrés sur un exemple fictif. Le fichier de départ a trois clés. La troisième, copies, garde la valeur entière 1 tout au long du trajet.</p>
+    <p data-en="PyYAML 6.0.5 uses safe_load and safe_dump. With yamlcore 0.1.1, we use CoreLoader and CoreDumper. Each can read its own output here. For the return trip and for a protected first send, both use the writer below.">PyYAML 6.0.5 utilise safe_load et safe_dump. Avec yamlcore 0.1.1, on utilise CoreLoader et CoreDumper. Chacun sait relire sa propre sortie ici. Pour le retour et pour un premier envoi protégé, les deux passent par la même fonction ci-dessous.</p>
+    <pre><code>yaml.safe_dump(data, default_style='"')</code></pre>
+    <p data-en="!!bool and !!int keep the types explicit. Test every reader you support. A date or two keys that compare equal in Python can still fail.">Les marques !!bool et !!int rendent les types explicites. Vérifiez chaque lecteur visé. Une date ou deux clés égales pour Python peuvent encore faire échouer la lecture.</p>
+    <p data-en="Extract the ZIP. Follow RELAIS.md to unpack both libraries in yaml, then run this command there.">Extrayez le ZIP. Suivez RELAIS.md pour décompresser les deux bibliothèques dans yaml, puis lancez cette commande dans ce dossier.</p>
+    <pre><code>python -I -S -B -X utf8 relais.py</code></pre>
+    <a href="yaml/RELAIS.md" download data-en="Instructions (.md) ↓">Mode d’emploi (.md) ↓</a>
+  </details>
+</main>
+<footer>
+  <a class="accueil" href="index.html" data-en="← YAML exercise">← Exercice YAML</a>
+  <a href="https://github.com/PliQuartz/deux-lectures/releases/download/v1.1.0/deux-lectures-1.1.0.zip" rel="noopener noreferrer" target="_blank">ZIP 1.1.0</a>
+  <a href="https://github.com/PliQuartz/deux-lectures" rel="noopener noreferrer" target="_blank">PliQuartz · GitHub</a>
+</footer>
+</body>
+</html>
